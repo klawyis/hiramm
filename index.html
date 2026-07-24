@@ -1,21 +1,191 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hira ❤️</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}body{overflow:hidden;background:#fff;height:100vh;display:flex;align-items:center;justify-content:center}
-#bg{position:fixed;inset:0}.h{position:absolute;bottom:-30px;color:#fff;animation:f 5s linear forwards}
-@keyframes f{to{transform:translateY(-120vh) scale(2);opacity:0}}
-#card{width:340px;height:220px;cursor:pointer;perspective:900px}.in{width:100%;height:100%;transition:1s;transform-style:preserve-3d}.open .in{transform:rotateY(-180deg)}
-.s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:18px;backface-visibility:hidden;box-shadow:0 10px 25px rgba(0,0,0,.2)}.f{background:#ff95b8;color:#fff;font-size:30px}.b{background:#fff;transform:rotateY(180deg)}
-#msg{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:78%;font-size:24px;line-height:1.6;color:#ff4f7b;font-weight:bold;text-align:center;white-space:pre-wrap}
-</style></head><body>
-<div id=bg></div>
-<div id=card onclick=start()><div class=in><div class="s f">🎁<br>Hira'ya Özel<br>Dokun ❤️</div><div class="s b">❤️</div></div></div>
-<div id=msg></div>
-<audio id=music loop controls style="display:none"><source src="romantic-piano.mp3" type="audio/mpeg"></audio>
-<script>
-const txt="Bebeğim istemeyerek beklediğini biliyorum ama beklediğin için çok teşekkür ederim. Sen bunu okurken ben uyuyor olacağım sevgilim. Seni çok seviyorum sana çok değer veriyorum ama ben biraz cinsim cins kediler gibi düşün garip huyları vardır benimkilerde öyle hevesim kaçınca garibim normal insanların ses etmeyeceği şeylere çok tepki veririm ama bende buyum sevgilim. Seni kırdım biliyorum özür dilerim sevgilim. MMMWWAHHH BENİM HİRAMA LAYN!! (meme) JDFHSJDKF";
-function heart(){let d=document.createElement('div');d.className='h';d.textContent='🤍';d.style.left=Math.random()*100+'vw';d.style.fontSize=(18+Math.random()*22)+'px';bg.appendChild(d);setTimeout(()=>d.remove(),5000)}
-function start(){card.classList.add('open');music.play().catch(()=>{});setTimeout(()=>{card.remove();setInterval(heart,160);flow();},1000)}
-function flow(){let w=txt.split(" "),i=0;let t=setInterval(()=>{msg.textContent+=(i? " ":"")+w[i++];if(i>=w.length){clearInterval(t);msg.animate([{transform:"translate(-50%,0)"},{transform:"translate(-50%,140vh)"}],{duration:3000,fill:"forwards"});setTimeout(finale,3000)}},120)}
-function finale(){document.body.innerHTML='<div style="position:fixed;inset:0;background:#ff4fa3;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff"><div style="font-size:68px;font-weight:700">MMMWWAAAHH 💋</div><div style="font-size:42px;margin-top:20px">❤️ Seni Çok Seviyorum Hira ❤️</div></div>';setInterval(()=>{for(let i=0;i<20;i++){let e=document.createElement("div");e.textContent=Math.random()>.5?"💖":"🤍";e.style.position="fixed";e.style.left=Math.random()*100+"vw";e.style.top=Math.random()*100+"vh";e.style.fontSize=(20+Math.random()*45)+"px";e.animate([{transform:"scale(0)",opacity:1},{transform:"scale(2.4)",opacity:0}],{duration:1800});document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}},300)}
-</script></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hira'ma Özel ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0f172a;
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Arka Plan Kalpleri */
+    .heart {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 20px;
+      user-select: none;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Kart Konteyner */
+    .container {
+      perspective: 1000px;
+      z-index: 10;
+      width: 90%;
+      max-width: 450px;
+    }
+
+    /* Hediye Kartı Zarfı */
+    .card {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      border-radius: 20px;
+      padding: 40px 20px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(255, 117, 140, 0.4);
+      cursor: pointer;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .card h2 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    .btn-open {
+      background: #fff;
+      color: #ff758c;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .btn-open:hover {
+      transform: scale(1.05);
+    }
+
+    /* Mektup Alanı */
+    .letter {
+      display: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      max-height: 70vh;
+      overflow-y: auto;
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-text {
+      font-size: 18px;
+      line-height: 1.7;
+      font-weight: 500;
+      color: #2b2b2b;
+      white-space: pre-line;
+      /* Otomatik aşağı kayma hissi için yumuşak animasyon */
+      animation: slideDown 2s ease-out;
+    }
+    @keyframes slideDown {
+      0% { transform: translateY(-30px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .heart-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Arka Plan Beyaz Kalpler -->
+  <div id="hearts-container"></div>
+
+  <div class="container">
+    <!-- Hediye Kartı / Zarf -->
+    <div class="card" id="giftCard" onclick="openCard()">
+      <div class="heart-icon">🎁</div>
+      <h2>Hira'ma Bir Mesaj Var!</h2>
+      <button class="btn-open">Açmak İçin Tıkla ❤️</button>
+    </div>
+
+    <!-- Mektup -->
+    <div class="letter" id="letter">
+      <div class="heart-icon">💖</div>
+      <div class="scroll-text" id="textContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    // Beyaz Kalp Yağmuru Oluşturucu
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      for (let i = 0; i < 35; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '🤍';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+        container.appendChild(heart);
+      }
+    }
+    createHearts();
+
+    // Kartı Açma İşlevi
+    const fullText = `Bebeğim istemeyerek beklediğini biliyorum ama beklediğin için çok teşekkür ederim. Sen bunu okurken ben uyuyor olacağım sevgilim. Seni çok seviyorum sana çok değer veriyorum ama ben biraz cinsim cins kediler gibi düşün garip huyları vardır benimkilerde öyle hevesim kaçınca garibim normal insanların ses etmeyeceği şeylere çok tepki veririm ama bende buyum sevgilim. Seni kırdım biliyorum özür dilerim sevgilim...
+
+MMMWWAHHH BENİM HİRAMA LAYN!! (meme) JDFHSJDKF`;
+
+    function openCard() {
+      document.getElementById('giftCard').style.display = 'none';
+      const letter = document.getElementById('letter');
+      letter.style.display = 'block';
+
+      // Yazıyı otomatik aşağı kaydırarak yazdırma efekti
+      const textContainer = document.getElementById('textContainer');
+      let index = 0;
+      
+      function typeWriter() {
+        if (index < fullText.length) {
+          textContainer.innerHTML += fullText.charAt(index);
+          index++;
+          // Otomatik en aşağıya kaydır
+          letter.scrollTop = letter.scrollHeight;
+          setTimeout(typeWriter, 40);
+        }
+      }
+      typeWriter();
+    }
+  </script>
+</body>
+</html>
