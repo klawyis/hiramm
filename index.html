@@ -1,0 +1,256 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Hira İçin ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#fff;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* Arka plan */
+#bg{
+position:fixed;
+width:100%;
+height:100%;
+background:white;
+overflow:hidden;
+}
+
+/* Kalpler */
+.heart{
+position:absolute;
+bottom:-50px;
+color:white;
+font-size:20px;
+animation:float linear forwards;
+text-shadow:0 0 10px pink;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) scale(0.7);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) scale(1.8);
+opacity:0;
+}
+}
+
+/* Kart */
+#card{
+position:absolute;
+width:360px;
+height:220px;
+cursor:pointer;
+perspective:1000px;
+z-index:10;
+}
+
+.card-inner{
+width:100%;
+height:100%;
+position:relative;
+transition:transform 1.3s;
+transform-style:preserve-3d;
+}
+
+.open .card-inner{
+transform:rotateY(-180deg);
+}
+
+.front,.back{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:18px;
+backface-visibility:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+box-shadow:0 10px 40px rgba(0,0,0,.2);
+}
+
+.front{
+background:#ff9db8;
+color:white;
+font-size:28px;
+}
+
+.back{
+background:white;
+transform:rotateY(180deg);
+}
+
+/* Yazı */
+#message{
+position:absolute;
+width:70%;
+left:50%;
+transform:translateX(-50%);
+top:110%;
+font-size:24px;
+line-height:42px;
+color:#ff4f7b;
+font-weight:bold;
+text-align:center;
+white-space:pre-wrap;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div id="card" onclick="startGift()">
+<div class="card-inner">
+
+<div class="front">
+🎁
+<br><br>
+<b>Hira'ya Özel</b>
+<br>
+(Karta Dokun ❤️)
+</div>
+
+<div class="back">
+❤️
+</div>
+
+</div>
+</div>
+
+<div id="message"></div>
+
+<script>
+
+const fullText=`Bebeğim,
+
+İstemeyerek beklediğini biliyorum ama beklediğin için çok teşekkür ederim.
+
+Sen bunu okurken ben uyuyor olacağım sevgilim.
+
+Seni çok seviyorum, sana çok değer veriyorum. Ama ben biraz cinsim askim. Cins kediler gibi düsün. Garip huyları vardır ya benimkiler de öyle.
+
+Hevesim kaçınca bazen istemeden garipleşiyorum. Normal insanların ses etmeyeceği şeylere bazen çok tepki verebiliyorum.
+
+Ama ben de buyum sevgilim.
+
+Seni kırdım biliyorum.
+
+Özür dilerim sevgilim. ❤️
+
+MMMWWAHHH
+
+BENİM HİRAMA LAYN!! 😂❤️
+
+(meme)
+
+JDFHSJDKF
+
+Seni Sonsuz Seviyorum Hirammm MMMWWAHHH. 🌹❤️`;
+
+let started=false;
+
+function startGift(){
+
+if(started)return;
+started=true;
+
+document.getElementById("card").classList.add("open");
+
+setTimeout(()=>{
+
+document.getElementById("card").style.display="none";
+
+typeWriter();
+
+setInterval(createHeart,180);
+
+},1300);
+
+}
+
+let i=0;
+
+function typeWriter(){
+
+const msg=document.getElementById("message");
+
+msg.style.top="30px";
+
+let typing=setInterval(()=>{
+
+msg.innerHTML+=fullText.charAt(i);
+
+window.scrollTo(0,document.body.scrollHeight);
+
+i++;
+
+if(i>=fullText.length){
+
+clearInterval(typing);
+
+msg.animate([
+{transform:"translate(-50%,0px)"},
+{transform:"translate(-50%,2200px)"}
+],{
+duration:50000,
+fill:"forwards"
+});
+
+}
+
+},45);
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="🤍";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*25+15)+"px";
+
+heart.style.animationDuration=(Math.random()*3+5)+"s";
+
+document.getElementById("bg").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+</script>
+
+</body>
+</html>
+```
