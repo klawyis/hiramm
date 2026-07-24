@@ -2,190 +2,421 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Hira'ma Özel ❤️</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
+    
     body {
-      background-color: #0f172a;
-      color: #fff;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
+      min-height: -webkit-fill-available;
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
       position: relative;
+      color: #fff;
     }
 
-    /* Arka Plan Kalpleri */
+    html {
+      height: -webkit-fill-available;
+    }
+
+    /* Arka Plan Hareketli Beyaz Kalpler */
+    #hearts-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
     .heart {
       position: absolute;
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 20px;
+      color: #ffffff;
       user-select: none;
       pointer-events: none;
-      animation: floatUp linear infinite;
-    }
-    @keyframes floatUp {
-      0% {
-        transform: translateY(100vh) scale(0.5);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(-10vh) scale(1.2);
-        opacity: 0;
-      }
+      will-change: transform, opacity;
+      filter: drop-shadow(0 2px 5px rgba(255, 182, 193, 0.6));
     }
 
-    /* Kart Konteyner */
+    /* Kart & Mektup Konteyneri */
     .container {
-      perspective: 1000px;
+      position: relative;
       z-index: 10;
       width: 90%;
-      max-width: 450px;
+      max-width: 420px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     /* Hediye Kartı Zarfı */
     .card {
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
-      border-radius: 20px;
-      padding: 40px 20px;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 28px;
+      padding: 40px 25px;
       text-align: center;
-      box-shadow: 0 15px 35px rgba(255, 117, 140, 0.4);
+      box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3),
+                  inset 0 0 15px rgba(255, 255, 255, 0.5);
       cursor: pointer;
-      transition: transform 0.6s ease, opacity 0.6s ease;
-    }
-    .card h2 {
-      font-size: 24px;
-      margin-bottom: 15px;
-    }
-    .btn-open {
-      background: #fff;
-      color: #ff758c;
-      border: none;
-      padding: 12px 25px;
-      font-size: 18px;
-      font-weight: bold;
-      border-radius: 25px;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-      transition: transform 0.2s;
-    }
-    .btn-open:hover {
-      transform: scale(1.05);
+      width: 100%;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+      animation: pulseCard 2s infinite ease-in-out;
     }
 
-    /* Mektup Alanı */
+    @keyframes pulseCard {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .card h2 {
+      font-size: 22px;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(219, 112, 147, 0.6);
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .gift-icon {
+      font-size: 50px;
+      margin-bottom: 15px;
+      display: inline-block;
+      animation: bounce 1.5s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .btn-open {
+      background: #ffffff;
+      color: #ff5e97;
+      border: none;
+      padding: 14px 32px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 94, 151, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-open:active {
+      transform: scale(0.95);
+    }
+
+    /* Mektup Kutusu */
     .letter {
       display: none;
-      background: rgba(255, 255, 255, 0.95);
-      color: #333;
-      padding: 30px 25px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-      max-height: 70vh;
-      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 28px;
+      padding: 30px 20px;
+      box-shadow: 0 25px 50px rgba(255, 105, 180, 0.35);
+      width: 100%;
+      height: 75vh;
+      max-height: 550px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .letter.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Yavaş ve Yumuşak Akan Yazı Alanı */
+    .scroll-wrapper {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+
+    .scroll-content {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
       text-align: center;
-      animation: fadeIn 1s ease forwards;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .scroll-text {
       font-size: 18px;
-      line-height: 1.7;
-      font-weight: 500;
-      color: #2b2b2b;
-      white-space: pre-line;
-      /* Otomatik aşağı kayma hissi için yumuşak animasyon */
-      animation: slideDown 2s ease-out;
-    }
-    @keyframes slideDown {
-      0% { transform: translateY(-30px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
+      line-height: 1.8;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(186, 85, 211, 0.5);
+      padding: 0 10px;
+      will-change: transform;
     }
 
-    .heart-icon {
-      font-size: 40px;
-      margin-bottom: 10px;
-      display: inline-block;
-      animation: pulse 1.5s infinite;
+    .heart-header {
+      font-size: 36px;
+      margin-bottom: 20px;
+      display: block;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
+
+    .text-paragraph {
+      margin-bottom: 25px;
+      word-wrap: break-word;
+    }
+
+    .meme-highlight {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(45deg, #ff3366, #ff6b81);
+      padding: 12px 18px;
+      border-radius: 16px;
+      margin-top: 20px;
+      box-shadow: 0 6px 15px rgba(255, 51, 102, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* Özel Etkileşimli Bitiriş Kartı */
+    .final-card {
+      margin-top: 40px;
+      padding: 25px 15px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 20px;
+      border: 1px dashed rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+    }
+
+    .final-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .btn-hug {
+      background: #ffffff;
+      color: #ff3366;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+
+    .btn-hug:active {
+      transform: scale(0.9);
+    }
+
+    #hugMessage {
+      margin-top: 15px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      display: none;
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Arka Plan Beyaz Kalpler -->
+  <!-- Arka Plan Hareketli Beyaz Kalpler -->
   <div id="hearts-container"></div>
 
   <div class="container">
-    <!-- Hediye Kartı / Zarf -->
+    <!-- Hediye Kartı -->
     <div class="card" id="giftCard" onclick="openCard()">
-      <div class="heart-icon">🎁</div>
+      <div class="gift-icon">🎁</div>
       <h2>Hira'ma Bir Mesaj Var!</h2>
       <button class="btn-open">Açmak İçin Tıkla ❤️</button>
     </div>
 
-    <!-- Mektup -->
+    <!-- Akan Mektup -->
     <div class="letter" id="letter">
-      <div class="heart-icon">💖</div>
-      <div class="scroll-text" id="textContainer"></div>
+      <div class="scroll-wrapper" id="scrollWrapper">
+        <div class="scroll-content" id="scrollContent">
+          <span class="heart-header">💖</span>
+          <p class="text-paragraph">Bebeğim istemeyerek beklediğini biliyorum ama beklediğin için çok teşekkür ederim.</p>
+          <p class="text-paragraph">Sen bunu okurken ben uyuyor olacağım sevgilim.</p>
+          <p class="text-paragraph">Seni çok seviyorum sana çok değer veriyorum ama ben biraz cinsim cins kediler gibi düşün garip huyları vardır benimkilerde öyle hevesim kaçınca garibim normal insanların ses etmeyeceği şeylere çok tepki veririm ama bende buyum sevgilim.</p>
+          <p class="text-paragraph">Seni kırdım biliyorum özür dilerim sevgilim...</p>
+          <div class="meme-highlight">
+            MMMWWAHHH BENİM HİRAMA LAYN!! (meme) JDFHSJDKF
+          </div>
+
+          <!-- Tatlı Etkileşimli Bitiriş Kartı -->
+          <div class="final-card">
+            <div class="final-title">Şimdi uyu ve uyandığında bana kocaman sarıl! 😴🐾</div>
+            <button class="btn-hug" onclick="sendHug()">Sanal Sarılma Gönder 🤗</button>
+            <div id="hugMessage">Sarılman Alındı! Seni Çok Seviyorum ❤️✨</div>
+          </div>
+
+          <div style="height: 120px;"></div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    // Beyaz Kalp Yağmuru Oluşturucu
-    function createHearts() {
-      const container = document.getElementById('hearts-container');
-      for (let i = 0; i < 35; i++) {
-        const heart = document.createElement('div');
-        heart.classList.add('heart');
-        heart.innerHTML = '🤍';
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
-        heart.style.animationDelay = Math.random() * 5 + 's';
-        heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
-        container.appendChild(heart);
-      }
-    }
-    createHearts();
+    // 1. Arka Plan Yüksek Performanslı Beyaz Kalpler
+    const heartsContainer = document.getElementById('hearts-container');
+    const heartSymbols = ['🤍', '✨', '🤍', '💖', '🤍'];
+    const hearts = [];
 
-    // Kartı Açma İşlevi
-    const fullText = `Bebeğim istemeyerek beklediğini biliyorum ama beklediğin için çok teşekkür ederim. Sen bunu okurken ben uyuyor olacağım sevgilim. Seni çok seviyorum sana çok değer veriyorum ama ben biraz cinsim cins kediler gibi düşün garip huyları vardır benimkilerde öyle hevesim kaçınca garibim normal insanların ses etmeyeceği şeylere çok tepki veririm ama bende buyum sevgilim. Seni kırdım biliyorum özür dilerim sevgilim...
-
-MMMWWAHHH BENİM HİRAMA LAYN!! (meme) JDFHSJDKF`;
-
-    function openCard() {
-      document.getElementById('giftCard').style.display = 'none';
-      const letter = document.getElementById('letter');
-      letter.style.display = 'block';
-
-      // Yazıyı otomatik aşağı kaydırarak yazdırma efekti
-      const textContainer = document.getElementById('textContainer');
-      let index = 0;
+    function createHeart() {
+      const el = document.createElement('div');
+      el.classList.add('heart');
+      el.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
       
-      function typeWriter() {
-        if (index < fullText.length) {
-          textContainer.innerHTML += fullText.charAt(index);
-          index++;
-          // Otomatik en aşağıya kaydır
-          letter.scrollTop = letter.scrollHeight;
-          setTimeout(typeWriter, 40);
+      const x = Math.random() * window.innerWidth;
+      const y = window.innerHeight + 20;
+      const size = Math.random() * 14 + 14;
+      const speed = Math.random() * 1.2 + 0.8;
+      const opacity = Math.random() * 0.7 + 0.3;
+      const swingSpeed = Math.random() * 0.03 + 0.01;
+      let swingAngle = Math.random() * Math.PI * 2;
+
+      el.style.fontSize = size + 'px';
+      el.style.opacity = opacity;
+      heartsContainer.appendChild(el);
+
+      return { el, x, y, size, speed, swingSpeed, swingAngle };
+    }
+
+    for (let i = 0; i < 25; i++) {
+      const h = createHeart();
+      h.y = Math.random() * window.innerHeight;
+      hearts.push(h);
+    }
+
+    // 2. Ultra Yağ Gibi Animasyon Döngüsü
+    let scrollPos = 0;
+    let isScrolling = false;
+    let contentHeight = 0;
+    let wrapperHeight = 0;
+    const scrollContent = document.getElementById('scrollContent');
+    const scrollWrapper = document.getElementById('scrollWrapper');
+
+    function animate() {
+      for (let i = 0; i < hearts.length; i++) {
+        const h = hearts[i];
+        h.y -= h.speed;
+        h.swingAngle += h.swingSpeed;
+        const currentX = h.x + Math.sin(h.swingAngle) * 20;
+
+        h.el.style.transform = `translate3d(${currentX}px, ${h.y}px, 0)`;
+
+        if (h.y < -40) {
+          h.y = window.innerHeight + 20;
+          h.x = Math.random() * window.innerWidth;
         }
       }
-      typeWriter();
+
+      if (isScrolling) {
+        scrollPos -= 0.6;
+        scrollContent.style.transform = `translate3d(0, ${scrollPos}px, 0)`;
+
+        if (Math.abs(scrollPos) > contentHeight + wrapperHeight) {
+          scrollPos = wrapperHeight;
+        }
+      }
+
+      requestAnimationFrame(animate);
     }
+
+    requestAnimationFrame(animate);
+
+    // 3. Kartı Açma İşlevi
+    function openCard() {
+      const card = document.getElementById('giftCard');
+      const letter = document.getElementById('letter');
+
+      card.style.transform = 'scale(0.8)';
+      card.style.opacity = '0';
+
+      setTimeout(() => {
+        card.style.display = 'none';
+        letter.classList.add('show');
+        
+        wrapperHeight = scrollWrapper.clientHeight;
+        contentHeight = scrollContent.clientHeight;
+        scrollPos = wrapperHeight;
+        
+        isScrolling = true;
+      }, 350);
+    }
+
+    // 4. Sanal Sarılma Butonu İşlevi (Kalp Yağmuru Patlaması)
+    function sendHug() {
+      const hugMsg = document.getElementById('hugMessage');
+      hugMsg.style.display = 'block';
+
+      // Ekranın ortasından ekstra kalp patlaması
+      for (let i = 0; i < 20; i++) {
+        const burstHeart = document.createElement('div');
+        burstHeart.classList.add('heart');
+        burstHeart.innerHTML = '💖';
+        burstHeart.style.left = '50vw';
+        burstHeart.style.top = '50vh';
+        burstHeart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+        heartsContainer.appendChild(burstHeart);
+
+        let angle = Math.random() * Math.PI * 2;
+        let speed = Math.random() * 8 + 2;
+        let vx = Math.cos(angle) * speed;
+        let vy = Math.sin(angle) * speed;
+        let opacity = 1;
+        let posX = window.innerWidth / 2;
+        let posY = window.innerHeight / 2;
+
+        function burstAnimate() {
+          posX += vx;
+          posY += vy;
+          opacity -= 0.02;
+          burstHeart.style.transform = `translate3d(${posX - window.innerWidth/2}px, ${posY - window.innerHeight/2}px, 0)`;
+          burstHeart.style.opacity = opacity;
+
+          if (opacity > 0) {
+            requestAnimationFrame(burstAnimate);
+          } else {
+            burstHeart.remove();
+          }
+        }
+        requestAnimationFrame(burstAnimate);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (isScrolling) {
+        wrapperHeight = scrollWrapper.clientHeight;
+        contentHeight = scrollContent.clientHeight;
+      }
+    });
   </script>
 </body>
 </html>
